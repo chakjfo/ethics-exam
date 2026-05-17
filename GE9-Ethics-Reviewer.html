@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GE-9 MSA1 Ethics Reviewer | CASE | UM</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0d0a;
+  --surface: #1a1712;
+  --surface2: #221f19;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: #7a6330;
+  --cream: #f0e6cc;
+  --cream-dim: #a89878;
+  --red: #c0392b;
+  --green: #27ae60;
+  --border: #332e22;
+  --border-gold: #4a3f28;
+  --text: #e8dcc8;
+  --text-dim: #8a7d68;
+  --radius: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+/* ORNAMENTAL BACKGROUND */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.03) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+.container { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 20px; }
+
+/* ── HOME ── */
+#home { text-align: center; padding: 60px 20px; }
+.logo-badge {
+  display: inline-block;
+  border: 2px solid var(--gold-dim);
+  padding: 6px 20px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+#home h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+#home h1 em { font-style: italic; color: var(--gold-light); }
+.subtitle {
+  color: var(--cream-dim);
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.ornament { color: var(--gold-dim); font-size: 24px; margin: 20px 0; letter-spacing: 8px; }
+.home-desc {
+  max-width: 520px; margin: 0 auto 48px;
+  color: var(--cream-dim); font-style: italic; font-size: 16px;
+}
+.home-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, #8a6820, #c9a84c, #8a6820);
+  color: #0f0d0a;
+  border: none; padding: 16px 40px;
+  font-family: 'EB Garamond', serif; font-size: 17px; font-weight: 600;
+  letter-spacing: 1px; cursor: pointer; border-radius: var(--radius);
+  transition: all 0.25s; text-transform: uppercase;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.3); }
+.btn-secondary {
+  background: transparent;
+  color: var(--gold); border: 2px solid var(--gold-dim);
+  padding: 14px 40px;
+  font-family: 'EB Garamond', serif; font-size: 17px;
+  letter-spacing: 1px; cursor: pointer; border-radius: var(--radius);
+  transition: all 0.25s; text-transform: uppercase;
+}
+.btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+.home-stats { display: flex; gap: 32px; justify-content: center; margin-top: 52px; flex-wrap: wrap; }
+.stat-box {
+  border: 1px solid var(--border-gold); padding: 18px 28px; border-radius: var(--radius);
+  background: var(--surface);
+}
+.stat-num { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--gold); }
+.stat-label { font-size: 13px; color: var(--text-dim); letter-spacing: 1px; }
+
+/* ── QUIZ ── */
+#quiz { display: none; }
+.quiz-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0; margin-bottom: 24px; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 12px;
+}
+.quiz-header-left { display: flex; align-items: center; gap: 16px; }
+.btn-home {
+  background: none; border: 1px solid var(--border); color: var(--text-dim);
+  padding: 6px 14px; border-radius: 6px; cursor: pointer; font-family: 'EB Garamond', serif; font-size: 14px;
+  transition: all 0.2s;
+}
+.btn-home:hover { border-color: var(--gold-dim); color: var(--gold); }
+.quiz-title-sm { font-family: 'Playfair Display', serif; font-size: 14px; color: var(--text-dim); letter-spacing: 1px; }
+.score-display { font-size: 14px; color: var(--gold); }
+.progress-bar-wrap {
+  background: var(--surface); border-radius: 100px; height: 6px; margin-bottom: 28px; overflow: hidden;
+}
+.progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); border-radius: 100px; transition: width 0.4s ease; }
+.question-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 32px 36px; margin-bottom: 20px;
+}
+.q-meta { font-size: 12px; color: var(--gold-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+.q-text { font-family: 'EB Garamond', serif; font-size: 18px; color: var(--cream); line-height: 1.65; margin-bottom: 28px; }
+.choices { display: flex; flex-direction: column; gap: 10px; }
+.choice-btn {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); padding: 14px 20px; border-radius: 8px;
+  cursor: pointer; font-family: 'EB Garamond', serif; font-size: 16px;
+  text-align: left; line-height: 1.5; transition: all 0.2s;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.choice-btn:not(.answered):hover { border-color: var(--gold-dim); background: rgba(201,168,76,0.06); }
+.choice-letter {
+  font-weight: 600; color: var(--gold-dim); min-width: 22px; font-size: 15px; margin-top: 1px;
+}
+.choice-btn.correct { border-color: var(--green); background: rgba(39,174,96,0.12); color: #7fff8f; }
+.choice-btn.correct .choice-letter { color: var(--green); }
+.choice-btn.wrong { border-color: var(--red); background: rgba(192,57,43,0.12); color: #ffa0a0; }
+.choice-btn.wrong .choice-letter { color: var(--red); }
+.choice-btn.reveal { border-color: var(--green); background: rgba(39,174,96,0.08); }
+.choice-btn.reveal .choice-letter { color: var(--green); }
+.choice-btn.disabled { pointer-events: none; opacity: 0.55; }
+.feedback-box {
+  margin-top: 18px; padding: 16px 20px; border-radius: 8px;
+  font-size: 15px; line-height: 1.6; display: none;
+}
+.feedback-box.correct { background: rgba(39,174,96,0.1); border: 1px solid rgba(39,174,96,0.3); color: #7fff8f; }
+.feedback-box.wrong { background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.3); color: #ffa0a0; }
+.feedback-icon { font-size: 18px; margin-right: 8px; }
+.next-btn {
+  width: 100%; margin-top: 18px; padding: 15px;
+  background: linear-gradient(135deg, #8a6820, #c9a84c, #8a6820);
+  color: #0f0d0a; border: none; border-radius: 8px;
+  font-family: 'EB Garamond', serif; font-size: 17px; font-weight: 600;
+  cursor: pointer; letter-spacing: 1px; transition: all 0.2s; display: none;
+  text-transform: uppercase;
+}
+.next-btn:hover { box-shadow: 0 6px 20px rgba(201,168,76,0.25); }
+
+/* RESULTS */
+#results { display: none; text-align: center; padding: 60px 20px; }
+.results-card {
+  background: var(--surface); border: 1px solid var(--border-gold);
+  border-radius: 16px; padding: 48px 40px; max-width: 600px; margin: 0 auto;
+}
+.results-icon { font-size: 56px; margin-bottom: 16px; }
+.results-title { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--cream); margin-bottom: 8px; }
+.results-score { font-size: 72px; font-family: 'Playfair Display', serif; color: var(--gold); line-height: 1; margin: 20px 0 8px; }
+.results-label { color: var(--text-dim); font-size: 15px; margin-bottom: 28px; }
+.results-remark { font-style: italic; color: var(--cream-dim); margin-bottom: 36px; font-size: 16px; }
+.results-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-retake {
+  background: linear-gradient(135deg, #8a6820, #c9a84c, #8a6820);
+  color: #0f0d0a; border: none; padding: 14px 36px;
+  font-family: 'EB Garamond', serif; font-size: 17px; font-weight: 600;
+  cursor: pointer; border-radius: var(--radius); text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-reviewer-link {
+  background: transparent; color: var(--gold); border: 2px solid var(--gold-dim);
+  padding: 12px 36px;
+  font-family: 'EB Garamond', serif; font-size: 17px;
+  cursor: pointer; border-radius: var(--radius); text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* ── REVIEWER ── */
+#reviewer { display: none; }
+.reviewer-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 0; margin-bottom: 28px; border-bottom: 1px solid var(--border);
+}
+.reviewer-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--cream); }
+.section-block { margin-bottom: 32px; }
+.section-header {
+  background: var(--surface2); border: 1px solid var(--border-gold);
+  border-radius: 10px; padding: 16px 22px;
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  transition: background 0.2s; margin-bottom: 2px;
+}
+.section-header:hover { background: rgba(201,168,76,0.08); }
+.section-header h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); }
+.section-toggle { color: var(--gold-dim); font-size: 18px; transition: transform 0.3s; }
+.section-toggle.open { transform: rotate(180deg); }
+.section-body { display: none; }
+.section-body.open { display: block; }
+.rev-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 18px 22px; margin: 6px 0;
+}
+.rev-q { color: var(--cream); margin-bottom: 14px; font-size: 16px; line-height: 1.65; }
+.rev-q strong { color: var(--gold-dim); font-size: 13px; display: block; margin-bottom: 6px; letter-spacing: 1px; }
+.rev-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+.rev-choice { font-size: 14.5px; color: var(--text-dim); padding: 4px 0; }
+.rev-choice.correct-ans { color: #7fff8f; font-weight: 600; }
+.rev-choice.correct-ans::before { content: '✓ '; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-gold); border-radius: 3px; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .question-card { padding: 22px 18px; }
+  .rev-choices { grid-template-columns: 1fr; }
+  .home-buttons { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+  <div class="logo-badge">University of Mindanao · CASE · GE-9</div>
+  <h1>Ethics &<br><em>Moral Reasoning</em></h1>
+  <div class="subtitle">MSA1 · First, Second & Third Examinations · S.Y. 2025–2026</div>
+  <div class="ornament">✦ ✦ ✦</div>
+  <p class="home-desc">
+    A comprehensive reviewer covering norms, determinism, moral theories,
+    human acts, and ethical frameworks discussed across three term examinations.
+  </p>
+  <div class="home-buttons">
+    <button class="btn-primary" onclick="startQuiz()">📝 Take the 100-Item Quiz</button>
+    <button class="btn-secondary" onclick="showReviewer()">📖 Study the Reviewer</button>
+  </div>
+  <div class="home-stats">
+    <div class="stat-box"><div class="stat-num">100</div><div class="stat-label">Quiz Items</div></div>
+    <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Examinations</div></div>
+    <div class="stat-box"><div class="stat-num">∞</div><div class="stat-label">Retakes</div></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="btn-home" onclick="goHome()">← Home</button>
+      <span class="quiz-title-sm">GE-9 Ethics Quiz</span>
+    </div>
+    <div class="score-display" id="scoreDisplay">Score: 0 / 0</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="question-card">
+    <div class="q-meta" id="qMeta"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="choices" id="choicesContainer"></div>
+    <div class="feedback-box" id="feedbackBox"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="results-card">
+    <div class="results-icon" id="resultsIcon"></div>
+    <div class="results-title">Quiz Complete</div>
+    <div class="results-score" id="resultsScore"></div>
+    <div class="results-label" id="resultsLabel"></div>
+    <div class="results-remark" id="resultsRemark"></div>
+    <div class="results-btns">
+      <button class="btn-retake" onclick="startQuiz()">↺ Retake Quiz</button>
+      <button class="btn-reviewer-link" onclick="showReviewer()">📖 Open Reviewer</button>
+      <button class="btn-reviewer-link" onclick="goHome()">⌂ Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWER -->
+<div id="reviewer">
+  <div class="reviewer-header">
+    <button class="btn-home" onclick="goHome()">← Home</button>
+    <div class="reviewer-title">Ethics Reviewer — All 100 Items</div>
+  </div>
+  <div id="reviewerContent"></div>
+</div>
+
+</div><!-- container -->
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  QUESTION BANK  (100 questions)
+// ═══════════════════════════════════════════════════════
+const QUESTIONS = [
+
+/* ── FIRST EXAMINATION (Questions 1–50) ── */
+{exam:"First Examination",n:1,
+ q:"Which among the following is an example of an etiquette?",
+ c:["Standing up when greeting somebody","Brushing teeth using a circular pattern","Respecting the value of human life","Fishing while the moon is at its brightest"],
+ a:0},
+
+{exam:"First Examination",n:2,
+ q:"What is the stance of an ethical relativist regarding tolerance?",
+ c:["Tolerance should be upheld at all times.","Tolerance should never be an excuse for the immoral acts committed.","Sometimes, tolerance is called for; at other times, it should be sidelined.","Tolerance is never an option."],
+ a:2},
+
+{exam:"First Examination",n:3,
+ q:"It is the view that holds that events in our childhood are controlling our actions and mental states today.",
+ c:["Genetic determinism","Biological determinism","Sociological determinism","Behaviourism"],
+ a:3},
+
+{exam:"First Examination",n:4,
+ q:"Men should have their beards trimmed neatly. This is an example of ________.",
+ c:["A technical prohibition","An aesthetic direction","A societal command","A moral directive"],
+ a:1},
+
+{exam:"First Examination",n:5,
+ q:"Thor grew up being sexually abused by a gay neighbor. Through the years, he developed a strong hatred towards people of different sexual orientation. While he was in his senior year in college, he got a failing mark from his gay teacher. In reaction, he beat that teacher senseless. How would a behaviourist evaluate the situation?",
+ c:["Thor is fully morally responsible for the act because he remained free to commit or not commit said act.","Thor is never morally responsible for the act because he did it unconsciously.","Thor is not morally responsible for the act because his past experiences predisposed him to do so.","Thor is not responsible for the act because it was just normal for him to do so given that he could not graduate because of that failing mark."],
+ a:2},
+
+{exam:"First Examination",n:6,
+ q:"It is the view that everything that happens to or exists is caused by sufficient antecedent conditions, making it impossible for anything to happen or be other than it does or is.",
+ c:["Subjectivism","Determinism","Relativism","Nihilism"],
+ a:1},
+
+{exam:"First Examination",n:7,
+ q:"Which of the following could be the best argument against moral egoism?",
+ c:["It is indeed sometimes more beneficial to be unjust rather than be just.","If you can benefit from being unjust, why not do it?","Even if sometimes it is more beneficial to be unjust, still it is better to be just because the law demands it.","Even if sometimes it is more beneficial to be unjust, still it is better to be just because one cannot allow himself to be enslaved by his passions."],
+ a:3},
+
+{exam:"First Examination",n:8,
+ q:"It refers to that factor affecting behaviour that is innate and brought about by one's genetic make-up.",
+ c:["Nurture","Nature","Culture","Religion"],
+ a:1},
+
+{exam:"First Examination",n:9,
+ q:"You are about to take the examination. You have prepared well for that examination the previous night. Reading through the questionnaire, however, you found out that 90 percent of the questions are from topics that you failed to include in your preparation. You know very well that failing that examination means termination of your scholarship. As a moral skeptic, what will you do?",
+ c:["Cheat. After all, nobody can say that cheating is wrong because there is nothing objectively right or objectively wrong in the first place.","Do not cheat. Cheating is definitely wrong because it is prohibited by the school authority.","Cheat. After all, nobody can definitely say that cheating is wrong precisely because nobody can know what is objectively right or wrong thing to do.","Cheat. If you are not in danger of being caught and you can definitely benefit from it, why not?"],
+ a:2},
+
+{exam:"First Examination",n:10,
+ q:"It is considered the ultimate norm of morality.",
+ c:["Divine Reason","Societal Norm","Human Reason","Civil Law"],
+ a:0},
+
+{exam:"First Examination",n:11,
+ q:"Which of the following is the core thesis of ethical relativism?",
+ c:["There is an absolute ethical standard.","One ethical standard is essentially superior over others.","One ethical standard is essentially inferior to others.","One ethical standard is neither superior over nor inferior to others."],
+ a:3},
+
+{exam:"First Examination",n:12,
+ q:"Which of the following is the core thesis of biological determinism?",
+ c:["A person is not responsible for the act he has committed in the present because his past experiences already predisposed him to do such an act.","A person is not responsible for the act he has committed in the present because his hormonal build-up already predispose him to commit it.","A person is always responsible for an act he has committed regardless of his past experiences and hormonal build-up.","A person is not responsible for the act he has committed in the present because such an act is already determined by his cultural mores."],
+ a:1},
+
+{exam:"First Examination",n:13,
+ q:"Which of the following is an example of aesthetic valuation?",
+ c:["Killing is wrong.","Talking when the mouth is full is improper.","The music of the 70s is great.","Marrying is the only way to sanctify relationships."],
+ a:2},
+
+{exam:"First Examination",n:14,
+ q:"A Filipino scholar was invited for a speaking engagement in another country. After the lecture was done, he was expecting to receive cash on top of the certificate. To his dismay, he was not given such. From the lens of cultural relativism, how should the scholar have reacted or felt?",
+ c:["Be dismayed. It is perfectly normal for him to feel that.","Understand that the culture of that country is different from his, and that he should respect such difference.","Although it is a fact that countries differ in terms of cultural practices, the organizer should still give him the cash as is customary in his country.","Insist that not giving cash runs in contrast to what many organizations consider normal."],
+ a:1},
+
+{exam:"First Examination",n:15,
+ q:"The following are examples of aesthetic valuation, EXCEPT:",
+ c:["Relaxing music","Poetry riddled with cheesy lines","Unconventional fashion sense","Starving a child"],
+ a:3},
+
+{exam:"First Examination",n:16,
+ q:"It refers to that factor affecting behaviour that is otherwise known as environment.",
+ c:["Nature","Nurture","Culture","Tradition"],
+ a:1},
+
+{exam:"First Examination",n:17,
+ q:"Which of the following is the core thesis of psychological determinism?",
+ c:["A person is not responsible for the act he has committed in the present because his past experiences already predisposed him to do such an act.","A person is not responsible for the act he has committed in the present because his hormonal build-up already predispose him to commit it.","A person is always responsible for an act he has committed regardless of his past experiences and hormonal build-up.","A person is not responsible for the act he has committed in the present because such an act is already determined by his cultural mores."],
+ a:0},
+
+{exam:"First Examination",n:18,
+ q:"It is considered the proximate norm of morality.",
+ c:["Divine Reason","Societal Norm","Human Reason","Civil Law"],
+ a:2},
+
+{exam:"First Examination",n:19,
+ q:"The etymological meaning of the word norm is ________.",
+ c:["Custom or traditional line of conduct","Character","Carpenter's square","Sense or feeling"],
+ a:2},
+
+{exam:"First Examination",n:20,
+ q:"You are about to take the examination. You have prepared well for that examination the previous night. Reading through the questionnaire, however, you found out that 90 percent of the questions are from topics that you failed to include in your preparation. You know very well that failing that examination means termination of your scholarship. As a moral egoist, what will you do?",
+ c:["Cheat. After all, nobody can say that cheating is wrong because there is nothing objectively right or objectively wrong in the first place.","Do not cheat. Cheating is definitely wrong because it is prohibited by the school authority.","Cheat. After all, nobody can definitely say that cheating is wrong precisely because nobody can know what is objectively right or wrong thing to do.","Cheat. If you are not in danger of being caught and you can definitely benefit from it, why not?"],
+ a:3},
+
+{exam:"First Examination",n:21,
+ q:"It is the term used to refer to that standard of valuation that is based on one's approval or disapproval about something seen, heard, smelled or touched.",
+ c:["Aesthetic norm","Etiquette","Technical norm","Moral norm"],
+ a:0},
+
+{exam:"First Examination",n:22,
+ q:"It is the term used to refer to that standard of valuation that is based on group cohesion and the bonds that keep the community together.",
+ c:["Aesthetic norm","Technical norm","Societal norm","Moral norm"],
+ a:2},
+
+{exam:"First Examination",n:23,
+ q:"It is the view that genetic composition or hormonal build-up determines man's beliefs, desires and behaviours.",
+ c:["Psychological determinism","Biological determinism","Sociological determinism","Cultural relativism"],
+ a:1},
+
+{exam:"First Examination",n:24,
+ q:"Science found out that genes play a significant role in human behaviour. This statement depicts which factor affecting human behaviour?",
+ c:["Nature","Nurture","Culture","Religion"],
+ a:0},
+
+{exam:"First Examination",n:25,
+ q:"It is the term used to refer to that standard of valuation based on what is the proper way of doing things as a craft or an art.",
+ c:["Aesthetic norm","Technical norm","Societal norm","Moral norm"],
+ a:1},
+
+{exam:"First Examination",n:26,
+ q:"Which of the following is an example of a technical right?",
+ c:["Dressing modestly when attending mass","Knocking on the door before entering","Applying the right pressure in ironing clothes","Putting the hand of an elderly on the forehead as a sign of respect"],
+ a:2},
+
+{exam:"First Examination",n:27,
+ q:"The following are examples of etiquette, EXCEPT:",
+ c:["Offering a seat to an old woman","Not talking when the mouth is full","Lying deliberately","Having the woman walk behind the man"],
+ a:2},
+
+{exam:"First Examination",n:28,
+ q:"The etymological meaning of morality is _________.",
+ c:["Harmony of reason and action","Issues pertaining to what is right and wrong","Proper way of doing things","Custom or traditional line of conduct"],
+ a:3},
+
+{exam:"First Examination",n:29,
+ q:"You are about to take the examination. You have prepared well for that examination the previous night. Reading through the questionnaire, however, you found out that 90 percent of the questions are from topics that you failed to include in your preparation. You know very well that failing that examination means termination of your scholarship. As a moral nihilist, what will you do?",
+ c:["Cheat. After all, nobody can say that cheating is wrong because there is nothing objectively right or objectively wrong in the first place.","Do not cheat. Cheating is definitely wrong because it is prohibited by the school authority.","Cheat. After all, nobody can definitely say that cheating is wrong precisely because nobody can know what is objectively right or wrong thing to do.","Cheat. If you are not in danger of being caught and you can definitely benefit from it, why not?"],
+ a:0},
+
+{exam:"First Examination",n:30,
+ q:"It refers to that factor affecting behaviour that is based on what is deemed necessary for spiritual growth and for union with the divine.",
+ c:["Nature","Nurture","Culture","Religion"],
+ a:3},
+
+{exam:"First Examination",n:31,
+ q:"Watermelon should not be planted during the rainy season. This is an example of ________.",
+ c:["A technical prohibition","An aesthetic direction","A societal command","A moral directive"],
+ a:0},
+
+{exam:"First Examination",n:32,
+ q:"It is the view that holds that there are no universally valid moral principles and that all moral values are valid depending on a group or an individual.",
+ c:["Psychological determinism","Moral nihilism","Moral skepticism","Ethical relativism"],
+ a:3},
+
+{exam:"First Examination",n:33,
+ q:"It is wrong to pick your nose in public. This is an example of ________.",
+ c:["A technical valuation","An aesthetic direction","An etiquette","A moral directive"],
+ a:2},
+
+{exam:"First Examination",n:34,
+ q:"The main thesis of moral skepticism is ________.",
+ c:["There is no morally objective truth.","Morality is just a matter of opinion.","There is a morally objective truth but it is something that we cannot know.","The morally right thing to do is that which agrees with the right reason."],
+ a:2},
+
+{exam:"First Examination",n:35,
+ q:"It refers to that factor affecting behaviour that is based on what the group holds as valuable for the cultivation of both man and the community.",
+ c:["Nature","Nurture","Culture","Religion"],
+ a:2},
+
+{exam:"First Examination",n:36,
+ q:"It is the term used to describe right and wrong actions but are not grave enough to belong to a discussion in ethics.",
+ c:["Aesthetic norm","Etiquette","Technical norm","Moral norm"],
+ a:1},
+
+{exam:"First Examination",n:37,
+ q:"Which of the following could be the best argument against moral nihilism?",
+ c:["There is an objective moral truth as evidenced by the law.","There is an objective moral truth as evidenced by the Bible.","Although there is no objective moral truth, we must do what is conventionally considered good because it will make us happy.","Although there is no objective moral truth, there are practices that can never be considered okay (murder, rape)."],
+ a:3},
+
+{exam:"First Examination",n:38,
+ q:"Which of the following statements is true?",
+ c:["A technical right is essentially a moral right.","A societal right is totally different from a moral right.","The distinction between an aesthetic right and a moral right has always been clear.","The distinction between what belongs to ethics and what is not is not always clearly defined."],
+ a:3},
+
+{exam:"First Examination",n:39,
+ q:"It is the name for that discipline in biology that is concerned with the altering of the genomes of an organism.",
+ c:["Bioethics","Biogenetics","Microbiology","Cryptozoology"],
+ a:1},
+
+{exam:"First Examination",n:40,
+ q:"It is etymologically defined as having been tilled or cultivated.",
+ c:["Genetics","Religion","Nature","Culture"],
+ a:3},
+
+{exam:"First Examination",n:41,
+ q:"What would a determinist say about genetic or environmental factors of behaviour?",
+ c:["These factors always destroy the freedom of the agent.","These factors can sometimes destroy the freedom of the agent.","These factors can never destroy the freedom of the agent.","These factors are inconsequential to the freedom of the agent."],
+ a:0},
+
+{exam:"First Examination",n:42,
+ q:"The main thesis of moral nihilism is ________.",
+ c:["There is no morally objective truth.","There is a morally objective truth and we can definitely know it.","There is a morally objective truth but it is something that we cannot know.","The morally right thing to do is that which agrees with the right reason."],
+ a:0},
+
+{exam:"First Examination",n:43,
+ q:"The following statements are true, EXCEPT:",
+ c:["What is aesthetically wrong is at times also morally wrong.","A technical wrong, if determined by an ill will, becomes a moral wrong.","An etiquette can be more than an expression of personal or group sensibility.","Aesthetics and morality are two totally unrelated disciplines."],
+ a:3},
+
+{exam:"First Examination",n:44,
+ q:"A woman should marry at the age of 18. This is an example of ________.",
+ c:["A technical prohibition","An aesthetic direction","A societal command","A moral directive"],
+ a:2},
+
+{exam:"First Examination",n:45,
+ q:"The following are examples of technical right, EXCEPT:",
+ c:["Dribbling the ball while transferring from one half of the court to the other","Building a house by starting with the strengthening of the foundation","Doing crop rotation in farming","Knocking on the door before entering"],
+ a:3},
+
+{exam:"First Examination",n:46,
+ q:"Which of the following depicts behaviorism at work?",
+ c:["A person refrains from lying because lying is a sin.","A person hates liars because of a traumatic incident involving the breaking of trust that happened in his childhood.","A person is afraid of mouthing profanities because such an act is generally frowned upon by the society.","A person becomes a sexual offender because of the changes in the electric signals in his brain caused by a growing tumor."],
+ a:1},
+
+{exam:"First Examination",n:47,
+ q:"One must not starve a child. This is an example of ________.",
+ c:["A technical prohibition","An aesthetic direction","A societal command","A moral directive"],
+ a:3},
+
+{exam:"First Examination",n:48,
+ q:"Which of the following depicts biological determinism?",
+ c:["A person refrains from lying because lying is a sin.","A person hates liars because of a traumatic incident involving the breaking of trust that happened in his childhood.","A person is afraid of mouthing profanities because such an act is generally frowned upon by the society.","A person becomes a sexual offender because of the changes in the electric signals in his brain caused by a growing tumor."],
+ a:3},
+
+{exam:"First Examination",n:49,
+ q:"Which of the following is the best example of moral valuation?",
+ c:["Prohibition against adultery","Prohibition against polygamy","Prohibition against murder","Prohibition against premarital sex"],
+ a:2},
+
+{exam:"First Examination",n:50,
+ q:"Which of the following could be the best argument against moral skepticism?",
+ c:["It is possible to know the objective moral truth.","With due diligence, one can definitely know what is objectively good.","Although it is impossible for man to know the objective moral truth, one cannot deny that there are actions that are more preferrable than others.","Since it is impossible to know the objective moral truth, it would be okay for one to do whatever he fancies."],
+ a:2},
+
+/* ── SECOND EXAMINATION (Questions 51–80) ── */
+{exam:"Second Examination",n:1,
+ q:"Case: An employee lies to avoid getting fired. Which principle might apply to the employee's fear-driven action?",
+ c:["Acts done from fear are always involuntary.","Fear conditionally renders the act involuntary but does not excuse moral responsibility.","Fear completely excuses the act from moral responsibility.","Fear increases voluntariness of the act."],
+ a:1},
+
+{exam:"Second Examination",n:2,
+ q:"Can ethical relativism be an excuse for the moral responsibility of a person doing an evil act?",
+ c:["Yes, after all moral standards are absolutely relative.","Yes, there are no universally accepted moral truths.","No, although moral standards are relative, a conscious effort must be made to abide by the standard of the society where one belongs.","No, although moral standards are relative, a person ought to choose actions that are based on values that are more universal than others."],
+ a:3},
+
+{exam:"Second Examination",n:3,
+ q:"Case: David volunteers at a community center because he believes it strengthens community bonds and promotes societal good. Which stage of Kohlberg's Moral Development does David's action represent?",
+ c:["Stage 2: Naïve Instrumental Hedonism","Stage 3: Good-boy Morality of Maintaining Good Relations","Stage 4: Authority-maintaining Morality","Stage 5: Morality of Contract, of Individual Rights, and Democratically Accepted Law"],
+ a:3},
+
+{exam:"Second Examination",n:4,
+ q:"Case: A person pushes another out of the way to escape danger during an emergency. What does this act exemplify about fear and moral responsibility?",
+ c:["The act is completely involuntary due to fear.","The act is conditionally involuntary but still morally accountable.","The act is voluntary and morally responsible.","The act is a result of consequent concupiscence."],
+ a:1},
+
+{exam:"Second Examination",n:5,
+ q:"This type of ignorance can easily be corrected through ordinary diligence.",
+ c:["Invincible Ignorance","Affected Ignorance","Vincible Ignorance","Antecedent Ignorance"],
+ a:2},
+
+{exam:"Second Examination",n:6,
+ q:"Case: A teacher follows a strict curriculum because that is how they learned. What does this exemplify about behavioral determinism and moral responsibility?",
+ c:["The teacher is not morally responsible due to past conditioning.","The teacher has no choice and acts involuntarily.","The teacher has a choice and is morally responsible.","The teacher's actions are due to invincible ignorance."],
+ a:2},
+
+{exam:"Second Examination",n:7,
+ q:"Policemen came with a warrant of arrest, and they were looking for your father because he allegedly killed someone. You knew very well where your father was hiding, but you lied to the police. You were aware that it was a mistake to lie to the police, but you did it because you only wanted to save your father. Is what you did morally permissible?",
+ c:["No, no matter how you look at it, you still lied.","Yes, the good the lying brought outweighs what bad things that may result from it.","Yes, it was your culture to cover for a close friend or family no matter how bad he behaved.","No, it is against the value that we foster as a community."],
+ a:0},
+
+{exam:"Second Examination",n:8,
+ q:"A doctor is uncertain of the treatment for the ailment of his patient. He has medical books at hand that will give him answers but he does not consult them because he is busy. Is the doctor morally culpable for the complications that may ensue because of what he failed to do?",
+ c:["No, because we cannot take away that fact that he was ignorant of the appropriate treatment.","No, because even if he had the desire to know the appropriate treatment he had no way of knowing it.","Yes, because it was his job as a doctor to know the appropriate treatment no matter what it takes.","Yes, because it was very well within his capability to know the appropriate treatment and yet he did not do it."],
+ a:3},
+
+{exam:"Second Examination",n:9,
+ q:"Which of the following arguments is an example against biological determinism?",
+ c:["It renders acts entirely involuntary","It lacks sufficient conclusive evidence","It guarantees the commission of evil acts","It does not acknowledge the role of environment"],
+ a:3},
+
+{exam:"Second Examination",n:10,
+ q:"The following are examples of human acts, EXCEPT:",
+ c:["Playing","Supporting a sibling","Hurting somebody physically","Blinking"],
+ a:3},
+
+{exam:"Second Examination",n:11,
+ q:"\"Caesar and his girlfriend, Anne, were fighting about him buying her an iPhone. Suddenly, because of his anger, he slapped her.\" What moral principle best illustrates the given situation?",
+ c:["Habit does not destroy voluntariness.","An act done from fear, however great, is simply voluntary, although it is regularly also conditionally involuntary.","Consequent concupiscence, however great, does not lessen voluntariness.","Antecedent concupiscence does not destroy but lessens voluntariness."],
+ a:2},
+
+{exam:"Second Examination",n:12,
+ q:"It is otherwise known as willed ignorance.",
+ c:["Invincible Ignorance","Vincible Ignorance","Affected Ignorance","Antecedent Ignorance"],
+ a:2},
+
+{exam:"Second Examination",n:13,
+ q:"What does invincible ignorance do to the voluntariness of an act?",
+ c:["Increases voluntariness","Does not affect voluntariness","Lessens voluntariness","Destroys voluntariness"],
+ a:3},
+
+{exam:"Second Examination",n:14,
+ q:"Caesar and his girlfriend, Anne, were fighting about him buying her an iPhone. Suddenly, because of his anger, he slapped her. Is Caesar morally culpable for hurting Anne?",
+ c:["Yes, because chivalry demands that he should not have raised his hands against a woman.","Yes, because it is never permissible in our culture to hurt women.","No, because he was just carried away by his emotion.","Yes, because as a rational being, no matter how angry he was he should have been able to control his emotions."],
+ a:3},
+
+{exam:"Second Examination",n:15,
+ q:"Which of the following situations is an example of Indirect Voluntary Act?",
+ c:["A man marries a woman totally without the knowledge that they are siblings.","A policeman shot the criminal dead and killed the innocent girl nearby.","When a soldier fights to kill enemies in the battlefield.","A person willingly takes drugs knowing the side effects."],
+ a:1},
+
+{exam:"Second Examination",n:16,
+ q:"What moral principle illustrates the given situation? \"Rey claims not to know the speed limit though he only had to look at the sign to know it and he is used to run in that speed at all times.\"",
+ c:["Invincible ignorance destroys the voluntariness of an act.","Invincible ignorance does not destroy voluntariness.","Vincible ignorance lessens but does not destroy voluntariness.","Habit does not destroy voluntariness."],
+ a:2},
+
+{exam:"Second Examination",n:17,
+ q:"What does the principle of double effect require for an action to be morally permissible?",
+ c:["The good effect must precede the evil effect","The evil effect must be the intended one","The good effect must be secondary","There must be sufficient reason for the act"],
+ a:3},
+
+{exam:"Second Examination",n:18,
+ q:"What is the basis for determining right and wrong in Kierkegaard's Ethical Stage?",
+ c:["Gratification of senses","Faith and divine command","Social norms and societal good","Personal benefit and rewards"],
+ a:2},
+
+{exam:"Second Examination",n:19,
+ q:"Case: A teacher enforces strict classroom rules to maintain order and ensure effective learning. The teacher's action aligns with which stage in Kohlberg's model?",
+ c:["Stage 1: Punishment and Obedience Orientation","Stage 3: Good-boy Morality of Maintaining Good Relations","Stage 4: Authority-maintaining Morality","Stage 5: Morality of Contract, of Individual Rights, and Democratically Accepted Law"],
+ a:2},
+
+{exam:"Second Examination",n:20,
+ q:"This is the type of ignorance that cannot be possibly overcome given the condition and capabilities of the agent.",
+ c:["Invincible Ignorance","Affected Ignorance","Vincible Ignorance","Antecedent Ignorance"],
+ a:0},
+
+{exam:"Second Examination",n:21,
+ q:"Case: A person habitually speeds while driving. What principle applies to the moral responsibility of their habitual speeding?",
+ c:["Habit does not destroy voluntariness.","Habit destroys voluntariness.","Habit renders actions amoral.","Habit increases ignorance."],
+ a:0},
+
+{exam:"Second Examination",n:22,
+ q:"Sheila is unaware of the fact that the bag she is bringing contains drugs. She was also told by the man who gave her the bag not to open it no matter what. Does Sheila have a moral responsibility for the act of carrying drugs?",
+ c:["No, we cannot take away that fact that she was ignorant of that the bag contained drugs.","No, even if she had the desire to know the content of the bags, she had no way of knowing it.","Yes, it was her job to know the contents of whatever she was bringing at whatever cost.","Yes, it was very well within her capability to know the content of the bag and yet she did not do it."],
+ a:0},
+
+{exam:"Second Examination",n:23,
+ q:"Which of the following modifiers is at play in this situation: Joyanne, the class president, has heard rumors of some classmates doing illegal transactions in the classroom. He, however, did not see to the bottom of it because he did not want to get involved.",
+ c:["Antecedent Concupiscence","Invincible Ignorance","Vincible Ignorance","Affected Ignorance"],
+ a:3},
+
+{exam:"Second Examination",n:24,
+ q:"It is passion that is stirred or fostered.",
+ c:["Consequent Passion","Inadvertent Passion","Antecedent Passion","Illicit Passion"],
+ a:0},
+
+{exam:"Second Examination",n:25,
+ q:"Case: A student cheats on an exam due to intense parental pressure. Which modifier of human acts is illustrated here?",
+ c:["Vincible ignorance","Consequent concupiscence","Fear","Habit"],
+ a:2},
+
+{exam:"Second Examination",n:26,
+ q:"Case: A judge opts for community service instead of jail time for a minor offender. What does this decision reflect in terms of value hierarchy?",
+ c:["Preferring sensory values over spiritual values","Preferring lower values over higher values","Preferring vital values (life and development) over punitive justice","Preferring punitive justice over rehabilitation"],
+ a:2},
+
+{exam:"Second Examination",n:27,
+ q:"Case: A person involuntarily laughs during a serious meeting due to a nervous reaction. What principle applies to this scenario?",
+ c:["The act is voluntary, and the person is responsible.","The act is involuntary due to lack of control.","The act is deliberate.","The act is a result of antecedent concupiscence."],
+ a:1},
+
+{exam:"Second Examination",n:28,
+ q:"\"Thor and Christian fought because the latter got a perfect score in the exam. Thor insisted that Christian cheated. They traded blows until Teonette, the class president, intervened. When Thor was about to punch Christian, he accidentally hit Teonette.\" What moral principle best illustrates the given situation?",
+ c:["Invincible ignorance makes an act involuntary.","A man is morally responsible for the indirect but foreseeable effect of a voluntary act.","Habit does not destroy voluntariness.","Double effect"],
+ a:1},
+
+{exam:"Second Examination",n:29,
+ q:"Which of the following examples is a voluntary natural act?",
+ c:["Breathing","Sneezing","Walking","Blinking"],
+ a:2},
+
+{exam:"Second Examination",n:30,
+ q:"Case: A community practices a cultural tradition that involves harming animals. From the perspective of ethical relativism, how should this practice be evaluated?",
+ c:["The practice is universally wrong.","The practice should be understood in its cultural context.","The practice is universally acceptable.","The practice is amoral."],
+ a:1},
+
+/* ── THIRD EXAMINATION (Questions 81–100) ── */
+{exam:"Third Examination",n:1,
+ q:"He popularized utilitarianism.",
+ c:["Kant","Aquinas","Mill","Bentham"],
+ a:2},
+
+{exam:"Third Examination",n:2,
+ q:"Which of the following statements best describes the Principle of Universality?",
+ c:["Act only according to that maxim by which you can at the same time will that it should become a universal law.","Treat humanity whether in your own person or that of any other always as an end and never as a means only.","Good is that which administers to the temporal welfare and happiness of man, bad which obstructs such happiness.","None of the options is correct."],
+ a:0},
+
+{exam:"Third Examination",n:3,
+ q:"The Greek term for excellence is ________.",
+ c:["Deon","Arete","Mesotes","Telos"],
+ a:1},
+
+{exam:"Third Examination",n:4,
+ q:"Which of the following does NOT describe Aristotelian virtue?",
+ c:["It is the mean between two vices.","It is achieved through moderation.","It is impossible to achieve.","It is achieved through constant practice."],
+ a:2},
+
+{exam:"Third Examination",n:5,
+ q:"Which of the following statements is an appropriate description of Eternal Law?",
+ c:["It is created by man using an intelligence from eternal being.","It controls the non-rational creatures only.","It refers to the grand design of the universe.","It refers to the purpose of any existence."],
+ a:2},
+
+{exam:"Third Examination",n:6,
+ q:"Which of the following IS NOT a description of virtue?",
+ c:["Cannot be habituated","Attained through moderation","End of every human action","None of the above."],
+ a:0},
+
+{exam:"Third Examination",n:7,
+ q:"He defines the mean as being between the two extremes of excess and deficiency.",
+ c:["Aristotle","Socrates","Plato","Pythagoras"],
+ a:0},
+
+{exam:"Third Examination",n:8,
+ q:"Which of the following is NOT TRUE about Aristotelian happiness?",
+ c:["It is the harmony of the body and mind.","It is achievable in the lifetime of an individual.","It is the goal of every action.","It is attainable only after death."],
+ a:3},
+
+{exam:"Third Examination",n:9,
+ q:"Utilitarianism says that: An act is good if it has ________.",
+ c:["Good result","Good motive","Good character","Good nature"],
+ a:0},
+
+{exam:"Third Examination",n:10,
+ q:"The Latin term telos means ________.",
+ c:["Wisdom","End","Circumstance","Factor"],
+ a:1},
+
+{exam:"Third Examination",n:11,
+ q:"Which of the following describes Aristotelian happiness?",
+ c:["It is pursued for something else.","An activity of the soul in conformity with laws.","It is the end of every human action.","It is the master science of all sciences."],
+ a:2},
+
+{exam:"Third Examination",n:12,
+ q:"Which of the following concepts did Aristotle NOT advocate?",
+ c:["Moderation","Incontinence","Habit","Excellence"],
+ a:1},
+
+{exam:"Third Examination",n:13,
+ q:"What is the role of reason according to Immanuel Kant?",
+ c:["Reason determines and teaches us what we ought to do and not to do.","Reason strengthens our faith in the abstract natural laws.","Reason serves as the basis of our character.","None of the above"],
+ a:0},
+
+{exam:"Third Examination",n:14,
+ q:"Which of the following statements about the doctrine of the mean is correct?",
+ c:["The mean is right in the middle of two opposing vices.","Virtues and vices exist in sets of opposing pairs.","The mean may be much closer to one vice than the other.","The mean is attained by contemplation."],
+ a:2},
+
+{exam:"Third Examination",n:15,
+ q:"What is the basis or determinant of morality for Virtue Ethics?",
+ c:["The act itself","The consequence of the act","The character of the doer","The purpose of the act"],
+ a:2},
+
+{exam:"Third Examination",n:16,
+ q:"It is an ethical theory which holds the idea that the consequence of an act determines the morality of an action.",
+ c:["Teleological Ethics","Deontological Ethics","Virtue Ethics","Antinomian Ethics"],
+ a:0},
+
+{exam:"Third Examination",n:17,
+ q:"The maxim of Utilitarianism is:",
+ c:["Greatest good for the greatest number of action.","Greatest pain for the greatest number of people.","Greatest good for the greatest number of people.","Greatest success for the greatest number of action."],
+ a:2},
+
+{exam:"Third Examination",n:18,
+ q:"Which statement below best describes the relationship between Aristotle's and Aquinas' ethical perspectives?",
+ c:["Both perspectives are teleological in nature.","Both perspectives agreed on the importance of the laws.","Both perspectives were Christian by nature.","Both perspectives denied the necessity of a supreme being."],
+ a:0},
+
+{exam:"Third Examination",n:19,
+ q:"Which of the following descriptions about vice and virtue of Aristotle is appropriately presented?",
+ c:["Vice and virtue stand at both ends.","Vice and virtue stand on the opposite ends.","Vice is situated in the midst of two virtues.","Virtue resides in between two vices."],
+ a:3},
+
+{exam:"Third Examination",n:20,
+ q:"Which of the following is NOT true for Kant?",
+ c:["Humanity can be treated as means only.","Humanity can be treated as means.","Humanity cannot be treated as means only.","Humanity must be treated as an end."],
+ a:0}
+];
+
+// ═══════════════════════════════════════════════════════
+//  QUIZ STATE
+// ═══════════════════════════════════════════════════════
+let shuffled = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const LETTERS = ['A','B','C','D'];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function goHome() {
+  show('home');
+}
+
+function show(id) {
+  ['home','quiz','results','reviewer'].forEach(s => {
+    document.getElementById(s).style.display = (s === id) ? 'block' : 'none';
+  });
+  window.scrollTo(0, 0);
+}
+
+function startQuiz() {
+  shuffled = shuffle(QUESTIONS);
+  currentIndex = 0;
+  score = 0;
+  show('quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = shuffled[currentIndex];
+  const total = shuffled.length;
+
+  document.getElementById('qMeta').textContent =
+    `${q.exam}  ·  Question ${currentIndex + 1} of ${total}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('scoreDisplay').textContent =
+    `Score: ${score} / ${currentIndex}`;
+  document.getElementById('progressBar').style.width =
+    `${(currentIndex / total) * 100}%`;
+
+  const container = document.getElementById('choicesContainer');
+  container.innerHTML = '';
+  q.c.forEach((choice, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-letter">${LETTERS[i]}.</span><span>${choice}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    container.appendChild(btn);
+  });
+
+  document.getElementById('feedbackBox').style.display = 'none';
+  document.getElementById('feedbackBox').className = 'feedback-box';
+  document.getElementById('nextBtn').style.display = 'none';
+  answered = false;
+}
+
+function selectAnswer(chosen) {
+  if (answered) return;
+  answered = true;
+
+  const q = shuffled[currentIndex];
+  const correct = q.a;
+  const buttons = document.querySelectorAll('.choice-btn');
+  const fb = document.getElementById('feedbackBox');
+
+  buttons.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === correct) btn.classList.add('reveal');
+    if (i === chosen && chosen !== correct) btn.classList.add('wrong');
+  });
+
+  if (chosen === correct) {
+    score++;
+    buttons[chosen].classList.remove('disabled');
+    buttons[chosen].classList.add('correct');
+    fb.className = 'feedback-box correct';
+    fb.innerHTML = `<span class="feedback-icon">✓</span> Correct! The answer is <strong>${LETTERS[correct]}. ${q.c[correct]}</strong>`;
+  } else {
+    fb.className = 'feedback-box wrong';
+    fb.innerHTML = `<span class="feedback-icon">✗</span> Incorrect. The correct answer is <strong>${LETTERS[correct]}. ${q.c[correct]}</strong>`;
+  }
+
+  fb.style.display = 'block';
+  document.getElementById('scoreDisplay').textContent =
+    `Score: ${score} / ${currentIndex + 1}`;
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.style.display = 'block';
+  nextBtn.textContent = currentIndex < shuffled.length - 1 ? 'Next Question →' : 'See Results →';
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= shuffled.length) {
+    showResults();
+  } else {
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+}
+
+function showResults() {
+  const pct = Math.round((score / shuffled.length) * 100);
+  let icon, remark;
+  if (pct >= 90)      { icon = '🏆'; remark = '"Excellent work — a true scholar of ethics and moral reasoning."'; }
+  else if (pct >= 75) { icon = '🎓'; remark = '"Well done. A solid understanding of ethical frameworks is evident."'; }
+  else if (pct >= 60) { icon = '📘'; remark = '"A passing mark — but review the reviewer for further mastery."'; }
+  else if (pct >= 50) { icon = '📖'; remark = '"Keep studying. Ethics rewards careful and patient reflection."'; }
+  else                { icon = '✍️'; remark = '"Back to the books — every question is a lesson in itself."'; }
+
+  document.getElementById('resultsIcon').textContent = icon;
+  document.getElementById('resultsScore').textContent = `${score}/${shuffled.length}`;
+  document.getElementById('resultsLabel').textContent = `${pct}% — ${score} correct out of ${shuffled.length} items`;
+  document.getElementById('resultsRemark').textContent = remark;
+  show('results');
+}
+
+// ═══════════════════════════════════════════════════════
+//  REVIEWER
+// ═══════════════════════════════════════════════════════
+function showReviewer() {
+  show('reviewer');
+  buildReviewer();
+}
+
+function buildReviewer() {
+  const content = document.getElementById('reviewerContent');
+  if (content.children.length > 0) return; // already built
+
+  const exams = ['First Examination','Second Examination','Third Examination'];
+  const topics = {
+    'First Examination': 'Norms of Valuation, Determinism & Moral Theories',
+    'Second Examination': 'Human Acts, Voluntariness, Ignorance & Modifiers',
+    'Third Examination': 'Ethical Frameworks: Utilitarianism, Kantianism, Natural Law & Virtue Ethics'
+  };
+
+  exams.forEach((exam, ei) => {
+    const items = QUESTIONS.filter(q => q.exam === exam);
+    const block = document.createElement('div');
+    block.className = 'section-block';
+
+    const header = document.createElement('div');
+    header.className = 'section-header';
+    header.innerHTML = `
+      <h3>${exam}<br><small style="font-size:13px;color:var(--text-dim);font-family:'EB Garamond',serif;font-style:italic">${topics[exam]}</small></h3>
+      <span class="section-toggle" id="toggle-${ei}">▼</span>`;
+    header.onclick = () => toggleSection(ei);
+
+    const body = document.createElement('div');
+    body.className = 'section-body';
+    body.id = `section-${ei}`;
+
+    items.forEach((q, qi) => {
+      const item = document.createElement('div');
+      item.className = 'rev-item';
+      const choicesHTML = q.c.map((c, i) =>
+        `<div class="rev-choice${i === q.a ? ' correct-ans' : ''}">${LETTERS[i]}. ${c}</div>`
+      ).join('');
+      item.innerHTML = `
+        <div class="rev-q">
+          <strong>Q${q.n}</strong>
+          ${q.q}
+        </div>
+        <div class="rev-choices">${choicesHTML}</div>`;
+      body.appendChild(item);
+    });
+
+    block.appendChild(header);
+    block.appendChild(body);
+    content.appendChild(block);
+  });
+}
+
+function toggleSection(idx) {
+  const body = document.getElementById(`section-${idx}`);
+  const toggle = document.getElementById(`toggle-${idx}`);
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+</script>
+</body>
+</html>
